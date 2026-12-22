@@ -1,0 +1,83 @@
+name: Release
+
+# Pushing a tag like v1.0.0 tests the connector, builds star-citizen-<version>.libreshard from that
+# commit, checks it with LibreShard's installer (at the release in app-version.txt) and creates a
+# DRAFT GitHub release with it and SHA256SUMS.txt. Nothing is public until a maintainer reviews the
+# draft and publishes it. The package is reproducible: anyone can check out the tag, run
+# "npm ci && npm run pack" and get the same sha256.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build and draft release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A release is always checked against a published LibreShard, never main
+      - name: The LibreShard version to check with
+        id: app
+        run: |
+          ref="$(tr -d '[:space:]' < app-version.txt)"
+          [[ "$ref" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::app-version.txt must hold a LibreShard release tag like v0.8.1 to release"; exit 1; }
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - name: The tag matches the connector's version and its changelog
+        id: tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          v="$(node -p "require('./connector/manifest.json').version")"
+          [ "$v" = "$version" ] || { echo "::error::Tag $GITHUB_REF_NAME doesn't match the connector's version $v"; exit 1; }
+          grep -q "^## \[$version\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no entry for $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: libreshard/libreshard
+          ref: ${{ steps.app.outputs.ref }}
+          path: libreshard
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Linux libraries for nut-js
+        run: sudo apt-get update && sudo apt-get install -y libxtst6
+      - name: LibreShard's dependencies
+        working-directory: libreshard
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: npm ci
+      - run: npm ci
+      - run: npm test
+      - name: The manifest is up to date
+        run: |
+          npm run manifest
+          git diff --exit-code connector/manifest.json || { echo "::error::Run npm run manifest and commit connector/manifest.json"; exit 1; }
+      - run: npm run pack
+      - run: node tools/check-with-app.mjs libreshard
+      - name: Checksums and notes
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          cd dist
+          unzip -l "star-citizen-$VERSION.libreshard"
+          sha256sum -- "star-citizen-$VERSION.libreshard" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          cd ..
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on && /^\[[^]]+\]: / {exit} on {print}' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "See CHANGELOG.md." > notes.md
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/star-citizen-$VERSION.libreshard" dist/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "Star Citizen connector $VERSION" --notes-file notes.md

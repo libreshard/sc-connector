@@ -6,6 +6,10 @@ All notable changes to the Star Citizen connector. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
+The first release, for LibreShard 0.8.1.
+
 ### Added
 
 - The connector: Star Citizen's Game Telemetry (SDK sc-5.0.4) as 85 state keys for shards (game,
@@ -16,3 +20,6 @@ All notable changes to the Star Citizen connector. The format follows
 - Reconnects on its own when the game starts, closes or stops sending, and says why it can't
   connect: no passphrase, a wrong one, or the game or Game Telemetry not running.
 - A fake game (`npm run fake-game`) and tests against it.
+
+[Unreleased]: https://github.com/libreshard/sc-connector/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/libreshard/sc-connector/releases/tag/v1.0.0
