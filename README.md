@@ -122,6 +122,13 @@ node tools/check-with-app.mjs <libreshard checkout>   # checks the package as Li
 For a new SDK version: replace `proto/`, run `npm run schema` and `npm test`, and check the new
 fields and actions.
 
+To release: raise `version` in `package.json` (and `package-lock.json`), run `npm run manifest`, add
+the version to `CHANGELOG.md` and push a tag `v<version>` on `main`. The release workflow tests the
+connector, builds the package from the tag, checks it with LibreShard (the release in
+`app-version.txt`) and creates a draft release with the file and `SHA256SUMS.txt`, which a
+maintainer reviews and publishes. The package is reproducible: `npm ci && npm run pack` on the tag
+gives the same sha256.
+
 Contributions are welcome. Sign off every commit (`git commit -s`): it certifies the
 [Developer Certificate of Origin](https://developercertificate.org/).
 
