@@ -1,0 +1,11 @@
+version = 1
+
+[[annotations]]
+path = ["proto/**", "test/fixtures/**"]
+SPDX-FileCopyrightText = "Cloud Imperium Games"
+SPDX-License-Identifier = "LicenseRef-StarCitizen-Developer-Terms"
+
+[[annotations]]
+path = ["*.md", "NOTICE", "package.json", "package-lock.json", ".gitignore", ".gitattributes", "app-version.txt", ".github/**", "connector/manifest.json"]
+SPDX-FileCopyrightText = "2026 Gabriel Hernandez"
+SPDX-License-Identifier = "Apache-2.0"

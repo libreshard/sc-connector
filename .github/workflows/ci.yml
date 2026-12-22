@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  package:
+    name: Package, checked by LibreShard's installer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A tag like v0.8.1, or main until the LibreShard release this needs is out
+      - name: The LibreShard version to check with
+        id: app
+        run: |
+          ref="$(tr -d '[:space:]' < app-version.txt)"
+          [[ "$ref" =~ ^(v[0-9]+\.[0-9]+\.[0-9]+|main)$ ]] || { echo "::error::app-version.txt must hold a LibreShard tag like v0.8.1, or main"; exit 1; }
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          [[ "$ref" == main ]] && echo "flags=--any-version" >> "$GITHUB_OUTPUT" || echo "flags=" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: libreshard/libreshard
+          ref: ${{ steps.app.outputs.ref }}
+          path: libreshard
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Linux libraries for nut-js
+        run: sudo apt-get update && sudo apt-get install -y libxtst6
+      - name: LibreShard's dependencies
+        working-directory: libreshard
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: npm ci
+      - run: npm ci
+      - name: The manifest is up to date
+        run: |
+          npm run manifest
+          git diff --exit-code connector/manifest.json || { echo "::error::Run npm run manifest and commit connector/manifest.json"; exit 1; }
+      - run: npm run pack
+      - run: node tools/check-with-app.mjs libreshard ${{ steps.app.outputs.flags }}
+
+  dco:
+    name: DCO sign-off
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Every commit has a Signed-off-by line
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if ! git show -s --format=%B "$c" | grep -q '^Signed-off-by: '; then
+              echo "::error::Commit $(git show -s --format='%h %s' "$c") has no Signed-off-by line (git commit -s)."
+              missing=1
+            fi
+          done
+          exit $missing

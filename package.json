@@ -1,0 +1,23 @@
+{
+  "name": "libreshard-sc-connector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial Star Citizen connector for LibreShard",
+  "license": "Apache-2.0 AND LicenseRef-StarCitizen-Developer-Terms",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "schema": "node tools/gen-schema.mjs",
+    "manifest": "node tools/build-manifest.mjs",
+    "pack": "node tools/pack.mjs",
+    "fake-game": "node tools/fake-game.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "protobufjs": "^8.8.1"
+  }
+}
