@@ -1,0 +1,2319 @@
+{
+  "id": "star-citizen",
+  "type": "connector",
+  "name": "Star Citizen",
+  "version": "1.0.0",
+  "author": "LibreShard",
+  "license": "Apache-2.0 AND LicenseRef-StarCitizen-Developer-Terms",
+  "url": "https://github.com/libreshard/sc-connector",
+  "description": "Unofficial: not endorsed or supported by RSI or Cloud Imperium Games. Shows your ship's state from Star Citizen's Game Telemetry on your shards and runs game actions when you press their buttons. Data stays on your PC and tablets. Help and privacy: libreshard@gmail.com",
+  "main": "connector.mjs",
+  "minAppVersion": "0.8.1",
+  "settings": [
+    {
+      "id": "passphrase",
+      "type": "secret",
+      "label": {
+        "en": "Telemetry passphrase (Game Telemetry Passphrase)",
+        "es": "Frase de telemetría (Game Telemetry Passphrase)",
+        "fr": "Phrase de télémétrie (Game Telemetry Passphrase)",
+        "pt": "Frase de telemetria (Game Telemetry Passphrase)"
+      }
+    },
+    {
+      "id": "port",
+      "type": "number",
+      "label": {
+        "en": "Port",
+        "es": "Puerto",
+        "fr": "Port",
+        "pt": "Porta"
+      },
+      "default": 2942,
+      "min": 1024,
+      "max": 65535
+    }
+  ],
+  "connect": [
+    "grpc://127.0.0.1:{port}"
+  ],
+  "state": [
+    {
+      "id": "game.state",
+      "type": "string",
+      "label": {
+        "en": "Game state (menu, loading, in-game)",
+        "es": "Estado del juego (menu, loading, in-game)",
+        "fr": "État du jeu (menu, loading, in-game)",
+        "pt": "Estado do jogo (menu, loading, in-game)"
+      }
+    },
+    {
+      "id": "game.menu-open",
+      "type": "boolean",
+      "label": {
+        "en": "Pause menu open",
+        "es": "Menú de pausa abierto",
+        "fr": "Menu pause ouvert",
+        "pt": "Menu de pausa aberto"
+      }
+    },
+    {
+      "id": "player.locomotion",
+      "type": "string",
+      "label": {
+        "en": "On foot, EVA or seated",
+        "es": "A pie, EVA o sentado",
+        "fr": "À pied, EVA ou assis",
+        "pt": "A pé, EVA ou sentado"
+      }
+    },
+    {
+      "id": "player.seated",
+      "type": "boolean",
+      "label": {
+        "en": "Seated",
+        "es": "Sentado",
+        "fr": "Assis",
+        "pt": "Sentado"
+      }
+    },
+    {
+      "id": "player.role",
+      "type": "string",
+      "label": {
+        "en": "Crew role (pilot, gunner, crew)",
+        "es": "Puesto (pilot, gunner, crew)",
+        "fr": "Rôle (pilot, gunner, crew)",
+        "pt": "Função (pilot, gunner, crew)"
+      }
+    },
+    {
+      "id": "player.mode",
+      "type": "string",
+      "label": {
+        "en": "Operator mode",
+        "es": "Modo de operador",
+        "fr": "Mode opérateur",
+        "pt": "Modo de operador"
+      }
+    },
+    {
+      "id": "player.health",
+      "type": "number",
+      "label": {
+        "en": "Health (%)",
+        "es": "Salud (%)",
+        "fr": "Santé (%)",
+        "pt": "Saúde (%)"
+      }
+    },
+    {
+      "id": "player.armistice",
+      "type": "boolean",
+      "label": {
+        "en": "In an armistice zone",
+        "es": "En zona de armisticio",
+        "fr": "En zone d'armistice",
+        "pt": "Em zona de armistício"
+      }
+    },
+    {
+      "id": "ship.present",
+      "type": "boolean",
+      "label": {
+        "en": "In a vehicle",
+        "es": "En un vehículo",
+        "fr": "Dans un véhicule",
+        "pt": "Em um veículo"
+      }
+    },
+    {
+      "id": "ship.name",
+      "type": "string",
+      "label": {
+        "en": "Vehicle model",
+        "es": "Modelo del vehículo",
+        "fr": "Modèle du véhicule",
+        "pt": "Modelo do veículo"
+      }
+    },
+    {
+      "id": "ship.manufacturer",
+      "type": "string",
+      "label": {
+        "en": "Manufacturer",
+        "es": "Fabricante",
+        "fr": "Constructeur",
+        "pt": "Fabricante"
+      }
+    },
+    {
+      "id": "ship.type",
+      "type": "string",
+      "label": {
+        "en": "Vehicle type",
+        "es": "Tipo de vehículo",
+        "fr": "Type de véhicule",
+        "pt": "Tipo de veículo"
+      }
+    },
+    {
+      "id": "ship.health",
+      "type": "number",
+      "label": {
+        "en": "Vehicle health (%)",
+        "es": "Salud del vehículo (%)",
+        "fr": "Santé du véhicule (%)",
+        "pt": "Saúde do veículo (%)"
+      }
+    },
+    {
+      "id": "ship.lights",
+      "type": "boolean",
+      "label": {
+        "en": "Lights on",
+        "es": "Luces encendidas",
+        "fr": "Phares allumés",
+        "pt": "Luzes acesas"
+      }
+    },
+    {
+      "id": "ship.doors-open",
+      "type": "boolean",
+      "label": {
+        "en": "Doors open",
+        "es": "Puertas abiertas",
+        "fr": "Portes ouvertes",
+        "pt": "Portas abertas"
+      }
+    },
+    {
+      "id": "ship.doors-locked",
+      "type": "boolean",
+      "label": {
+        "en": "Doors locked",
+        "es": "Puertas bloqueadas",
+        "fr": "Portes verrouillées",
+        "pt": "Portas trancadas"
+      }
+    },
+    {
+      "id": "ship.landed",
+      "type": "boolean",
+      "label": {
+        "en": "Landed",
+        "es": "Aterrizado",
+        "fr": "Posé",
+        "pt": "Pousado"
+      }
+    },
+    {
+      "id": "ship.gear",
+      "type": "string",
+      "label": {
+        "en": "Landing gear (retracted, deploying…)",
+        "es": "Tren (retracted, deploying…)",
+        "fr": "Train (retracted, deploying…)",
+        "pt": "Trem (retracted, deploying…)"
+      }
+    },
+    {
+      "id": "ship.gear-down",
+      "type": "boolean",
+      "label": {
+        "en": "Landing gear down",
+        "es": "Tren bajado",
+        "fr": "Train sorti",
+        "pt": "Trem baixado"
+      }
+    },
+    {
+      "id": "ship.vtol",
+      "type": "string",
+      "label": {
+        "en": "VTOL (retracted, deploying…)",
+        "es": "VTOL (retracted, deploying…)",
+        "fr": "VTOL (retracted, deploying…)",
+        "pt": "VTOL (retracted, deploying…)"
+      }
+    },
+    {
+      "id": "ship.vtol-on",
+      "type": "boolean",
+      "label": {
+        "en": "VTOL on",
+        "es": "VTOL activado",
+        "fr": "VTOL activé",
+        "pt": "VTOL ligado"
+      }
+    },
+    {
+      "id": "ship.transform",
+      "type": "string",
+      "label": {
+        "en": "Transformation (retracted, deploying…)",
+        "es": "Transformación (retracted, deploying…)",
+        "fr": "Transformation (retracted, deploying…)",
+        "pt": "Transformação (retracted, deploying…)"
+      }
+    },
+    {
+      "id": "ship.mode",
+      "type": "string",
+      "label": {
+        "en": "Master mode (nav, scm, stealth)",
+        "es": "Modo maestro (nav, scm, stealth)",
+        "fr": "Mode maître (nav, scm, stealth)",
+        "pt": "Modo mestre (nav, scm, stealth)"
+      }
+    },
+    {
+      "id": "ship.mode-spooled",
+      "type": "boolean",
+      "label": {
+        "en": "Master mode spooled",
+        "es": "Modo maestro listo",
+        "fr": "Mode maître prêt",
+        "pt": "Modo mestre pronto"
+      }
+    },
+    {
+      "id": "ship.night-vision",
+      "type": "boolean",
+      "label": {
+        "en": "Night vision",
+        "es": "Visión nocturna",
+        "fr": "Vision nocturne",
+        "pt": "Visão noturna"
+      }
+    },
+    {
+      "id": "flight.coupled",
+      "type": "boolean",
+      "label": {
+        "en": "Coupled",
+        "es": "Acoplado",
+        "fr": "Couplé",
+        "pt": "Acoplado"
+      }
+    },
+    {
+      "id": "flight.esp",
+      "type": "boolean",
+      "label": {
+        "en": "ESP",
+        "es": "ESP",
+        "fr": "ESP",
+        "pt": "ESP"
+      }
+    },
+    {
+      "id": "flight.gsafe",
+      "type": "boolean",
+      "label": {
+        "en": "G-Safe",
+        "es": "G-Safe",
+        "fr": "G-Safe",
+        "pt": "G-Safe"
+      }
+    },
+    {
+      "id": "flight.cruise",
+      "type": "boolean",
+      "label": {
+        "en": "Cruise control",
+        "es": "Control de crucero",
+        "fr": "Régulateur de vitesse",
+        "pt": "Controle de cruzeiro"
+      }
+    },
+    {
+      "id": "flight.speed-limiter",
+      "type": "boolean",
+      "label": {
+        "en": "Speed limiter",
+        "es": "Limitador de velocidad",
+        "fr": "Limiteur de vitesse",
+        "pt": "Limitador de velocidade"
+      }
+    },
+    {
+      "id": "flight.proximity-assist",
+      "type": "boolean",
+      "label": {
+        "en": "Proximity assist",
+        "es": "Asistencia de proximidad",
+        "fr": "Assistance de proximité",
+        "pt": "Assistência de proximidade"
+      }
+    },
+    {
+      "id": "flight.proximity-assist-landing",
+      "type": "boolean",
+      "label": {
+        "en": "Landing proximity assist",
+        "es": "Asistencia de proximidad al aterrizar",
+        "fr": "Assistance de proximité à l'atterrissage",
+        "pt": "Assistência de proximidade no pouso"
+      }
+    },
+    {
+      "id": "flight.stability",
+      "type": "boolean",
+      "label": {
+        "en": "Stability assist",
+        "es": "Asistencia de estabilidad",
+        "fr": "Assistance de stabilité",
+        "pt": "Assistência de estabilidade"
+      }
+    },
+    {
+      "id": "flight.core",
+      "type": "boolean",
+      "label": {
+        "en": "IFCS core",
+        "es": "Núcleo IFCS",
+        "fr": "Cœur IFCS",
+        "pt": "Núcleo IFCS"
+      }
+    },
+    {
+      "id": "flight.gravity-compensation",
+      "type": "boolean",
+      "label": {
+        "en": "Gravity compensation",
+        "es": "Compensación de gravedad",
+        "fr": "Compensation de gravité",
+        "pt": "Compensação de gravidade"
+      }
+    },
+    {
+      "id": "flight.wind-compensation",
+      "type": "boolean",
+      "label": {
+        "en": "Wind compensation",
+        "es": "Compensación de viento",
+        "fr": "Compensation du vent",
+        "pt": "Compensação de vento"
+      }
+    },
+    {
+      "id": "flight.command",
+      "type": "boolean",
+      "label": {
+        "en": "Command behaviour",
+        "es": "Comportamiento de mando",
+        "fr": "Comportement de commande",
+        "pt": "Comportamento de comando"
+      }
+    },
+    {
+      "id": "flight.speed",
+      "type": "number",
+      "label": {
+        "en": "Speed (m/s)",
+        "es": "Velocidad (m/s)",
+        "fr": "Vitesse (m/s)",
+        "pt": "Velocidade (m/s)"
+      }
+    },
+    {
+      "id": "flight.altitude",
+      "type": "number",
+      "label": {
+        "en": "Altitude (m)",
+        "es": "Altitud (m)",
+        "fr": "Altitude (m)",
+        "pt": "Altitude (m)"
+      }
+    },
+    {
+      "id": "flight.radar-altitude",
+      "type": "number",
+      "label": {
+        "en": "Radar altitude (m)",
+        "es": "Altitud de radar (m)",
+        "fr": "Altitude radar (m)",
+        "pt": "Altitude de radar (m)"
+      }
+    },
+    {
+      "id": "flight.vertical-speed",
+      "type": "number",
+      "label": {
+        "en": "Vertical speed (m/s)",
+        "es": "Velocidad vertical (m/s)",
+        "fr": "Vitesse verticale (m/s)",
+        "pt": "Velocidade vertical (m/s)"
+      }
+    },
+    {
+      "id": "flight.heading",
+      "type": "number",
+      "label": {
+        "en": "Heading (°)",
+        "es": "Rumbo (°)",
+        "fr": "Cap (°)",
+        "pt": "Rumo (°)"
+      }
+    },
+    {
+      "id": "flight.g",
+      "type": "number",
+      "label": {
+        "en": "G-force",
+        "es": "Fuerza G",
+        "fr": "Force G",
+        "pt": "Força G"
+      }
+    },
+    {
+      "id": "flight.boost",
+      "type": "number",
+      "label": {
+        "en": "Boost reserves (%)",
+        "es": "Reserva de impulso (%)",
+        "fr": "Réserve de boost (%)",
+        "pt": "Reserva de boost (%)"
+      }
+    },
+    {
+      "id": "flight.boosting",
+      "type": "boolean",
+      "label": {
+        "en": "Boosting",
+        "es": "Impulsando",
+        "fr": "Boost actif",
+        "pt": "Boost ativo"
+      }
+    },
+    {
+      "id": "fuel.hydrogen",
+      "type": "number",
+      "label": {
+        "en": "Hydrogen fuel (%)",
+        "es": "Combustible de hidrógeno (%)",
+        "fr": "Hydrogène (%)",
+        "pt": "Hidrogênio (%)"
+      }
+    },
+    {
+      "id": "fuel.quantum",
+      "type": "number",
+      "label": {
+        "en": "Quantum fuel (%)",
+        "es": "Combustible cuántico (%)",
+        "fr": "Carburant quantique (%)",
+        "pt": "Combustível quântico (%)"
+      }
+    },
+    {
+      "id": "power.ship",
+      "type": "boolean",
+      "label": {
+        "en": "Power plant on",
+        "es": "Planta de energía encendida",
+        "fr": "Réacteur allumé",
+        "pt": "Usina ligada"
+      }
+    },
+    {
+      "id": "power.engines",
+      "type": "boolean",
+      "label": {
+        "en": "Engines powered",
+        "es": "Motores con energía",
+        "fr": "Moteurs alimentés",
+        "pt": "Motores com energia"
+      }
+    },
+    {
+      "id": "power.weapons",
+      "type": "boolean",
+      "label": {
+        "en": "Weapons powered",
+        "es": "Armas con energía",
+        "fr": "Armes alimentées",
+        "pt": "Armas com energia"
+      }
+    },
+    {
+      "id": "power.shields",
+      "type": "boolean",
+      "label": {
+        "en": "Shields powered",
+        "es": "Escudos con energía",
+        "fr": "Boucliers alimentés",
+        "pt": "Escudos com energia"
+      }
+    },
+    {
+      "id": "power.coolers",
+      "type": "boolean",
+      "label": {
+        "en": "Coolers powered",
+        "es": "Refrigeración con energía",
+        "fr": "Refroidissement alimenté",
+        "pt": "Resfriamento com energia"
+      }
+    },
+    {
+      "id": "power.life-support",
+      "type": "boolean",
+      "label": {
+        "en": "Life support powered",
+        "es": "Soporte vital con energía",
+        "fr": "Survie alimentée",
+        "pt": "Suporte de vida com energia"
+      }
+    },
+    {
+      "id": "power.gravity",
+      "type": "boolean",
+      "label": {
+        "en": "Gravity generators powered",
+        "es": "Gravedad con energía",
+        "fr": "Gravité alimentée",
+        "pt": "Gravidade com energia"
+      }
+    },
+    {
+      "id": "power.sensors",
+      "type": "boolean",
+      "label": {
+        "en": "Sensors powered",
+        "es": "Sensores con energía",
+        "fr": "Capteurs alimentés",
+        "pt": "Sensores com energia"
+      }
+    },
+    {
+      "id": "shields.level",
+      "type": "number",
+      "label": {
+        "en": "Shields (%)",
+        "es": "Escudos (%)",
+        "fr": "Boucliers (%)",
+        "pt": "Escudos (%)"
+      }
+    },
+    {
+      "id": "shields.front",
+      "type": "number",
+      "label": {
+        "en": "Front shield (%)",
+        "es": "Escudo delantero (%)",
+        "fr": "Bouclier avant (%)",
+        "pt": "Escudo frontal (%)"
+      }
+    },
+    {
+      "id": "shields.back",
+      "type": "number",
+      "label": {
+        "en": "Back shield (%)",
+        "es": "Escudo trasero (%)",
+        "fr": "Bouclier arrière (%)",
+        "pt": "Escudo traseiro (%)"
+      }
+    },
+    {
+      "id": "shields.left",
+      "type": "number",
+      "label": {
+        "en": "Left shield (%)",
+        "es": "Escudo izquierdo (%)",
+        "fr": "Bouclier gauche (%)",
+        "pt": "Escudo esquerdo (%)"
+      }
+    },
+    {
+      "id": "shields.right",
+      "type": "number",
+      "label": {
+        "en": "Right shield (%)",
+        "es": "Escudo derecho (%)",
+        "fr": "Bouclier droit (%)",
+        "pt": "Escudo direito (%)"
+      }
+    },
+    {
+      "id": "quantum.state",
+      "type": "string",
+      "label": {
+        "en": "Quantum drive (off, idle, aligning…)",
+        "es": "Motor cuántico (off, idle, aligning…)",
+        "fr": "Moteur quantique (off, idle, aligning…)",
+        "pt": "Motor quântico (off, idle, aligning…)"
+      }
+    },
+    {
+      "id": "quantum.spool",
+      "type": "number",
+      "label": {
+        "en": "Quantum spool (%)",
+        "es": "Carga cuántica (%)",
+        "fr": "Charge quantique (%)",
+        "pt": "Carga quântica (%)"
+      }
+    },
+    {
+      "id": "quantum.calibration",
+      "type": "number",
+      "label": {
+        "en": "Quantum calibration (%)",
+        "es": "Calibración cuántica (%)",
+        "fr": "Calibrage quantique (%)",
+        "pt": "Calibração quântica (%)"
+      }
+    },
+    {
+      "id": "quantum.destination",
+      "type": "string",
+      "label": {
+        "en": "Quantum destination",
+        "es": "Destino cuántico",
+        "fr": "Destination quantique",
+        "pt": "Destino quântico"
+      }
+    },
+    {
+      "id": "quantum.eta",
+      "type": "number",
+      "label": {
+        "en": "Quantum arrival in (s)",
+        "es": "Llegada cuántica en (s)",
+        "fr": "Arrivée quantique dans (s)",
+        "pt": "Chegada quântica em (s)"
+      }
+    },
+    {
+      "id": "quantum.distance",
+      "type": "number",
+      "label": {
+        "en": "Quantum distance left (km)",
+        "es": "Distancia cuántica restante (km)",
+        "fr": "Distance quantique restante (km)",
+        "pt": "Distância quântica restante (km)"
+      }
+    },
+    {
+      "id": "warn.pwr",
+      "type": "string",
+      "label": {
+        "en": "Power warning",
+        "es": "Aviso de energía",
+        "fr": "Alerte énergie",
+        "pt": "Alerta de energia"
+      }
+    },
+    {
+      "id": "warn.wpn",
+      "type": "string",
+      "label": {
+        "en": "Weapons warning",
+        "es": "Aviso de armas",
+        "fr": "Alerte armes",
+        "pt": "Alerta de armas"
+      }
+    },
+    {
+      "id": "warn.thr",
+      "type": "string",
+      "label": {
+        "en": "Thrusters warning",
+        "es": "Aviso de propulsores",
+        "fr": "Alerte propulseurs",
+        "pt": "Alerta de propulsores"
+      }
+    },
+    {
+      "id": "warn.shld",
+      "type": "string",
+      "label": {
+        "en": "Shields warning",
+        "es": "Aviso de escudos",
+        "fr": "Alerte boucliers",
+        "pt": "Alerta de escudos"
+      }
+    },
+    {
+      "id": "warn.cool",
+      "type": "string",
+      "label": {
+        "en": "Cooling warning",
+        "es": "Aviso de refrigeración",
+        "fr": "Alerte refroidissement",
+        "pt": "Alerta de resfriamento"
+      }
+    },
+    {
+      "id": "warn.qdrv",
+      "type": "string",
+      "label": {
+        "en": "Quantum drive warning",
+        "es": "Aviso del motor cuántico",
+        "fr": "Alerte moteur quantique",
+        "pt": "Alerta do motor quântico"
+      }
+    },
+    {
+      "id": "warn.radr",
+      "type": "string",
+      "label": {
+        "en": "Radar warning",
+        "es": "Aviso de radar",
+        "fr": "Alerte radar",
+        "pt": "Alerta de radar"
+      }
+    },
+    {
+      "id": "warn.prox",
+      "type": "string",
+      "label": {
+        "en": "Proximity warning",
+        "es": "Aviso de proximidad",
+        "fr": "Alerte proximité",
+        "pt": "Alerta de proximidade"
+      }
+    },
+    {
+      "id": "warn.hit",
+      "type": "string",
+      "label": {
+        "en": "Hit warning",
+        "es": "Aviso de impacto",
+        "fr": "Alerte impact",
+        "pt": "Alerta de impacto"
+      }
+    },
+    {
+      "id": "warn.misl",
+      "type": "string",
+      "label": {
+        "en": "Missile warning",
+        "es": "Aviso de misil",
+        "fr": "Alerte missile",
+        "pt": "Alerta de míssil"
+      }
+    },
+    {
+      "id": "warn.caution",
+      "type": "boolean",
+      "label": {
+        "en": "Any warning",
+        "es": "Algún aviso",
+        "fr": "Une alerte",
+        "pt": "Algum alerta"
+      }
+    },
+    {
+      "id": "warn.master",
+      "type": "boolean",
+      "label": {
+        "en": "Any major warning",
+        "es": "Algún aviso grave",
+        "fr": "Une alerte majeure",
+        "pt": "Algum alerta grave"
+      }
+    },
+    {
+      "id": "weapons.preset",
+      "type": "string",
+      "label": {
+        "en": "Weapon preset",
+        "es": "Grupo de armas",
+        "fr": "Groupe d'armes",
+        "pt": "Grupo de armas"
+      }
+    },
+    {
+      "id": "weapons.ready",
+      "type": "number",
+      "label": {
+        "en": "Weapons ready to fire",
+        "es": "Armas listas",
+        "fr": "Armes prêtes",
+        "pt": "Armas prontas"
+      }
+    },
+    {
+      "id": "weapons.gimbals-locked",
+      "type": "boolean",
+      "label": {
+        "en": "Gimbals locked",
+        "es": "Cardanes bloqueados",
+        "fr": "Cardans verrouillés",
+        "pt": "Cardans travados"
+      }
+    },
+    {
+      "id": "weapons.staggered",
+      "type": "boolean",
+      "label": {
+        "en": "Staggered fire",
+        "es": "Disparo escalonado",
+        "fr": "Tir échelonné",
+        "pt": "Disparo escalonado"
+      }
+    },
+    {
+      "id": "cm.decoys",
+      "type": "number",
+      "label": {
+        "en": "Decoys left",
+        "es": "Señuelos",
+        "fr": "Leurres",
+        "pt": "Chamarizes"
+      }
+    },
+    {
+      "id": "cm.noise",
+      "type": "number",
+      "label": {
+        "en": "Noise left",
+        "es": "Ruido",
+        "fr": "Brouilleurs",
+        "pt": "Ruído"
+      }
+    },
+    {
+      "id": "turret.night-vision",
+      "type": "boolean",
+      "label": {
+        "en": "Turret night vision",
+        "es": "Visión nocturna de torreta",
+        "fr": "Vision nocturne de tourelle",
+        "pt": "Visão noturna da torre"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "lights.toggle",
+      "label": {
+        "en": "Lights on/off",
+        "es": "Encender/apagar luces",
+        "fr": "Allumer/éteindre les phares",
+        "pt": "Ligar/desligar luzes"
+      },
+      "group": {
+        "en": "Lights",
+        "es": "Luces",
+        "fr": "Éclairage",
+        "pt": "Luzes"
+      }
+    },
+    {
+      "id": "lights.on",
+      "label": {
+        "en": "Lights on",
+        "es": "Encender luces",
+        "fr": "Allumer les phares",
+        "pt": "Ligar luzes"
+      },
+      "group": {
+        "en": "Lights",
+        "es": "Luces",
+        "fr": "Éclairage",
+        "pt": "Luzes"
+      }
+    },
+    {
+      "id": "lights.off",
+      "label": {
+        "en": "Lights off",
+        "es": "Apagar luces",
+        "fr": "Éteindre les phares",
+        "pt": "Desligar luzes"
+      },
+      "group": {
+        "en": "Lights",
+        "es": "Luces",
+        "fr": "Éclairage",
+        "pt": "Luzes"
+      }
+    },
+    {
+      "id": "doors.toggle",
+      "label": {
+        "en": "Open/close doors",
+        "es": "Abrir/cerrar puertas",
+        "fr": "Ouvrir/fermer les portes",
+        "pt": "Abrir/fechar portas"
+      },
+      "group": {
+        "en": "Doors",
+        "es": "Puertas",
+        "fr": "Portes",
+        "pt": "Portas"
+      }
+    },
+    {
+      "id": "doors.open",
+      "label": {
+        "en": "Open doors",
+        "es": "Abrir puertas",
+        "fr": "Ouvrir les portes",
+        "pt": "Abrir portas"
+      },
+      "group": {
+        "en": "Doors",
+        "es": "Puertas",
+        "fr": "Portes",
+        "pt": "Portas"
+      }
+    },
+    {
+      "id": "doors.close",
+      "label": {
+        "en": "Close doors",
+        "es": "Cerrar puertas",
+        "fr": "Fermer les portes",
+        "pt": "Fechar portas"
+      },
+      "group": {
+        "en": "Doors",
+        "es": "Puertas",
+        "fr": "Portes",
+        "pt": "Portas"
+      }
+    },
+    {
+      "id": "doors.lock-toggle",
+      "label": {
+        "en": "Lock/unlock doors",
+        "es": "Bloquear/desbloquear puertas",
+        "fr": "Verrouiller/déverrouiller les portes",
+        "pt": "Trancar/destrancar portas"
+      },
+      "group": {
+        "en": "Doors",
+        "es": "Puertas",
+        "fr": "Portes",
+        "pt": "Portas"
+      }
+    },
+    {
+      "id": "doors.lock",
+      "label": {
+        "en": "Lock doors",
+        "es": "Bloquear puertas",
+        "fr": "Verrouiller les portes",
+        "pt": "Trancar portas"
+      },
+      "group": {
+        "en": "Doors",
+        "es": "Puertas",
+        "fr": "Portes",
+        "pt": "Portas"
+      }
+    },
+    {
+      "id": "doors.unlock",
+      "label": {
+        "en": "Unlock doors",
+        "es": "Desbloquear puertas",
+        "fr": "Déverrouiller les portes",
+        "pt": "Destrancar portas"
+      },
+      "group": {
+        "en": "Doors",
+        "es": "Puertas",
+        "fr": "Portes",
+        "pt": "Portas"
+      }
+    },
+    {
+      "id": "ports.lock-toggle",
+      "label": {
+        "en": "Lock/unlock ports",
+        "es": "Bloquear/desbloquear puertos",
+        "fr": "Verrouiller/déverrouiller les ports",
+        "pt": "Trancar/destrancar portas de componentes"
+      },
+      "group": {
+        "en": "Doors",
+        "es": "Puertas",
+        "fr": "Portes",
+        "pt": "Portas"
+      }
+    },
+    {
+      "id": "mode.next",
+      "label": {
+        "en": "Next operator mode",
+        "es": "Siguiente modo de operador",
+        "fr": "Mode opérateur suivant",
+        "pt": "Próximo modo de operador"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "mode.previous",
+      "label": {
+        "en": "Previous operator mode",
+        "es": "Modo de operador anterior",
+        "fr": "Mode opérateur précédent",
+        "pt": "Modo de operador anterior"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "mode.flight",
+      "label": {
+        "en": "Flight mode",
+        "es": "Modo vuelo",
+        "fr": "Mode vol",
+        "pt": "Modo voo"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "mode.guns",
+      "label": {
+        "en": "Guns mode",
+        "es": "Modo armas",
+        "fr": "Mode armes",
+        "pt": "Modo armas"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "mode.quantum",
+      "label": {
+        "en": "Quantum mode",
+        "es": "Modo cuántico",
+        "fr": "Mode quantique",
+        "pt": "Modo quântico"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "mode.scan",
+      "label": {
+        "en": "Scan mode",
+        "es": "Modo escaneo",
+        "fr": "Mode scan",
+        "pt": "Modo varredura"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "mode.mining",
+      "label": {
+        "en": "Mining mode",
+        "es": "Modo minería",
+        "fr": "Mode minage",
+        "pt": "Modo mineração"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "mode.salvage",
+      "label": {
+        "en": "Salvage mode",
+        "es": "Modo rescate",
+        "fr": "Mode récupération",
+        "pt": "Modo salvamento"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "mode.refuel",
+      "label": {
+        "en": "Refuel mode",
+        "es": "Modo repostaje",
+        "fr": "Mode ravitaillement",
+        "pt": "Modo reabastecimento"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "turret.remote-1",
+      "label": {
+        "en": "Remote turret 1",
+        "es": "Torreta remota 1",
+        "fr": "Tourelle à distance 1",
+        "pt": "Torre remota 1"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "turret.remote-2",
+      "label": {
+        "en": "Remote turret 2",
+        "es": "Torreta remota 2",
+        "fr": "Tourelle à distance 2",
+        "pt": "Torre remota 2"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "turret.remote-3",
+      "label": {
+        "en": "Remote turret 3",
+        "es": "Torreta remota 3",
+        "fr": "Tourelle à distance 3",
+        "pt": "Torre remota 3"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "night-vision.toggle",
+      "label": {
+        "en": "Night vision on/off",
+        "es": "Activar/desactivar visión nocturna",
+        "fr": "Activer/désactiver la vision nocturne",
+        "pt": "Ligar/desligar visão noturna"
+      },
+      "group": {
+        "en": "Seat and modes",
+        "es": "Asiento y modos",
+        "fr": "Siège et modes",
+        "pt": "Assento e modos"
+      }
+    },
+    {
+      "id": "ship.flight-ready",
+      "label": {
+        "en": "Flight ready",
+        "es": "Preparar para el vuelo",
+        "fr": "Prêt au vol",
+        "pt": "Pronto para voo"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "gear.toggle",
+      "label": {
+        "en": "Landing gear up/down",
+        "es": "Subir/bajar tren",
+        "fr": "Rentrer/sortir le train",
+        "pt": "Recolher/baixar trem"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "gear.down",
+      "label": {
+        "en": "Landing gear down",
+        "es": "Bajar tren",
+        "fr": "Sortir le train",
+        "pt": "Baixar trem"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "gear.up",
+      "label": {
+        "en": "Landing gear up",
+        "es": "Subir tren",
+        "fr": "Rentrer le train",
+        "pt": "Recolher trem"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "vtol.toggle",
+      "label": {
+        "en": "VTOL on/off",
+        "es": "Activar/desactivar VTOL",
+        "fr": "Activer/désactiver le VTOL",
+        "pt": "Ligar/desligar VTOL"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "transform.cycle",
+      "label": {
+        "en": "Transform",
+        "es": "Transformar",
+        "fr": "Transformer",
+        "pt": "Transformar"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "master-mode.cycle",
+      "label": {
+        "en": "Switch master mode",
+        "es": "Cambiar modo maestro",
+        "fr": "Changer de mode maître",
+        "pt": "Alternar modo mestre"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "master-mode.nav",
+      "label": {
+        "en": "NAV mode",
+        "es": "Modo NAV",
+        "fr": "Mode NAV",
+        "pt": "Modo NAV"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "master-mode.scm",
+      "label": {
+        "en": "SCM mode",
+        "es": "Modo SCM",
+        "fr": "Mode SCM",
+        "pt": "Modo SCM"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "hud.advanced-toggle",
+      "label": {
+        "en": "Advanced HUD on/off",
+        "es": "Activar/desactivar HUD avanzado",
+        "fr": "Activer/désactiver le HUD avancé",
+        "pt": "Ligar/desligar HUD avançado"
+      },
+      "group": {
+        "en": "Ship",
+        "es": "Nave",
+        "fr": "Vaisseau",
+        "pt": "Nave"
+      }
+    },
+    {
+      "id": "power.toggle",
+      "label": {
+        "en": "Power on/off",
+        "es": "Encender/apagar energía",
+        "fr": "Allumer/éteindre l'alimentation",
+        "pt": "Ligar/desligar energia"
+      },
+      "group": {
+        "en": "Power",
+        "es": "Energía",
+        "fr": "Énergie",
+        "pt": "Energia"
+      }
+    },
+    {
+      "id": "power.on",
+      "label": {
+        "en": "Power on",
+        "es": "Encender energía",
+        "fr": "Allumer l'alimentation",
+        "pt": "Ligar energia"
+      },
+      "group": {
+        "en": "Power",
+        "es": "Energía",
+        "fr": "Énergie",
+        "pt": "Energia"
+      }
+    },
+    {
+      "id": "power.off",
+      "label": {
+        "en": "Power off",
+        "es": "Apagar energía",
+        "fr": "Éteindre l'alimentation",
+        "pt": "Desligar energia"
+      },
+      "group": {
+        "en": "Power",
+        "es": "Energía",
+        "fr": "Énergie",
+        "pt": "Energia"
+      }
+    },
+    {
+      "id": "power.engines-toggle",
+      "label": {
+        "en": "Engines power on/off",
+        "es": "Energía de motores sí/no",
+        "fr": "Alimentation moteurs oui/non",
+        "pt": "Energia dos motores sim/não"
+      },
+      "group": {
+        "en": "Power",
+        "es": "Energía",
+        "fr": "Énergie",
+        "pt": "Energia"
+      }
+    },
+    {
+      "id": "power.shields-toggle",
+      "label": {
+        "en": "Shields power on/off",
+        "es": "Energía de escudos sí/no",
+        "fr": "Alimentation boucliers oui/non",
+        "pt": "Energia dos escudos sim/não"
+      },
+      "group": {
+        "en": "Power",
+        "es": "Energía",
+        "fr": "Énergie",
+        "pt": "Energia"
+      }
+    },
+    {
+      "id": "power.weapons-toggle",
+      "label": {
+        "en": "Weapons power on/off",
+        "es": "Energía de armas sí/no",
+        "fr": "Alimentation armes oui/non",
+        "pt": "Energia das armas sim/não"
+      },
+      "group": {
+        "en": "Power",
+        "es": "Energía",
+        "fr": "Énergie",
+        "pt": "Energia"
+      }
+    },
+    {
+      "id": "flight.decoupled-toggle",
+      "label": {
+        "en": "Coupled/decoupled",
+        "es": "Acoplado/desacoplado",
+        "fr": "Couplé/découplé",
+        "pt": "Acoplado/desacoplado"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.gsafe-toggle",
+      "label": {
+        "en": "G-Safe on/off",
+        "es": "Activar/desactivar G-Safe",
+        "fr": "Activer/désactiver le G-Safe",
+        "pt": "Ligar/desligar G-Safe"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.esp-toggle",
+      "label": {
+        "en": "ESP on/off",
+        "es": "Activar/desactivar ESP",
+        "fr": "Activer/désactiver l'ESP",
+        "pt": "Ligar/desligar ESP"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.speed-limiter-toggle",
+      "label": {
+        "en": "Speed limiter on/off",
+        "es": "Activar/desactivar limitador",
+        "fr": "Activer/désactiver le limiteur",
+        "pt": "Ligar/desligar limitador"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.speed-limiter-up",
+      "label": {
+        "en": "Speed limit up",
+        "es": "Subir límite de velocidad",
+        "fr": "Augmenter la limite de vitesse",
+        "pt": "Aumentar limite de velocidade"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.speed-limiter-down",
+      "label": {
+        "en": "Speed limit down",
+        "es": "Bajar límite de velocidad",
+        "fr": "Réduire la limite de vitesse",
+        "pt": "Diminuir limite de velocidade"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.proximity-assist-toggle",
+      "label": {
+        "en": "Proximity assist on/off",
+        "es": "Activar/desactivar asistencia de proximidad",
+        "fr": "Activer/désactiver l'assistance de proximité",
+        "pt": "Ligar/desligar assistência de proximidade"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.stability-toggle",
+      "label": {
+        "en": "Stability assist on/off",
+        "es": "Activar/desactivar estabilidad",
+        "fr": "Activer/désactiver la stabilité",
+        "pt": "Ligar/desligar estabilidade"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.core-toggle",
+      "label": {
+        "en": "IFCS core on/off",
+        "es": "Activar/desactivar núcleo IFCS",
+        "fr": "Activer/désactiver le cœur IFCS",
+        "pt": "Ligar/desligar núcleo IFCS"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.gravity-compensation-toggle",
+      "label": {
+        "en": "Gravity compensation on/off",
+        "es": "Activar/desactivar compensación de gravedad",
+        "fr": "Activer/désactiver la compensation de gravité",
+        "pt": "Ligar/desligar compensação de gravidade"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.wind-compensation-toggle",
+      "label": {
+        "en": "Wind compensation on/off",
+        "es": "Activar/desactivar compensación de viento",
+        "fr": "Activer/désactiver la compensation du vent",
+        "pt": "Ligar/desligar compensação de vento"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.command-toggle",
+      "label": {
+        "en": "Command behaviour on/off",
+        "es": "Activar/desactivar comportamiento de mando",
+        "fr": "Activer/désactiver le comportement de commande",
+        "pt": "Ligar/desligar comportamento de comando"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.gmeter-reset",
+      "label": {
+        "en": "Reset G-meter peak",
+        "es": "Reiniciar pico de G",
+        "fr": "Réinitialiser le pic de G",
+        "pt": "Zerar pico de G"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "flight.throttle-mode",
+      "label": {
+        "en": "Switch throttle mode",
+        "es": "Cambiar modo de acelerador",
+        "fr": "Changer le mode des gaz",
+        "pt": "Alternar modo do acelerador"
+      },
+      "group": {
+        "en": "Flight assists",
+        "es": "Asistencias de vuelo",
+        "fr": "Assistances de vol",
+        "pt": "Assistências de voo"
+      }
+    },
+    {
+      "id": "quantum.engage",
+      "label": {
+        "en": "Quantum drive on/off",
+        "es": "Activar/desactivar motor cuántico",
+        "fr": "Activer/désactiver le moteur quantique",
+        "pt": "Ligar/desligar motor quântico"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "scan.ping",
+      "label": {
+        "en": "Radar ping",
+        "es": "Ping de radar",
+        "fr": "Ping radar",
+        "pt": "Ping de radar"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "scan.trigger",
+      "label": {
+        "en": "Scan",
+        "es": "Escanear",
+        "fr": "Scanner",
+        "pt": "Escanear"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "scan.focus-up",
+      "label": {
+        "en": "Scan focus up",
+        "es": "Aumentar foco de escaneo",
+        "fr": "Augmenter la focale du scan",
+        "pt": "Aumentar foco da varredura"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "scan.focus-down",
+      "label": {
+        "en": "Scan focus down",
+        "es": "Reducir foco de escaneo",
+        "fr": "Réduire la focale du scan",
+        "pt": "Diminuir foco da varredura"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "comms.atc",
+      "label": {
+        "en": "Request landing",
+        "es": "Pedir aterrizaje",
+        "fr": "Demander l'atterrissage",
+        "pt": "Pedir pouso"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "comms.atc-loading",
+      "label": {
+        "en": "Request loading area",
+        "es": "Pedir zona de carga",
+        "fr": "Demander une zone de chargement",
+        "pt": "Pedir área de carga"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "comms.docking",
+      "label": {
+        "en": "Request docking",
+        "es": "Pedir atraque",
+        "fr": "Demander l'amarrage",
+        "pt": "Pedir acoplamento"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "comms.hail",
+      "label": {
+        "en": "Hail target",
+        "es": "Llamar al objetivo",
+        "fr": "Héler la cible",
+        "pt": "Chamar o alvo"
+      },
+      "group": {
+        "en": "Quantum, scanning and comms",
+        "es": "Cuántico, escaneo y comunicaciones",
+        "fr": "Quantique, scan et communications",
+        "pt": "Quântico, varredura e comunicações"
+      }
+    },
+    {
+      "id": "weapons.gimbals-toggle",
+      "label": {
+        "en": "Lock/unlock gimbals",
+        "es": "Bloquear/desbloquear cardanes",
+        "fr": "Verrouiller/déverrouiller les cardans",
+        "pt": "Travar/destravar cardans"
+      },
+      "group": {
+        "en": "Weapons",
+        "es": "Armas",
+        "fr": "Armes",
+        "pt": "Armas"
+      }
+    },
+    {
+      "id": "weapons.staggered-toggle",
+      "label": {
+        "en": "Staggered fire on/off",
+        "es": "Disparo escalonado sí/no",
+        "fr": "Tir échelonné oui/non",
+        "pt": "Disparo escalonado sim/não"
+      },
+      "group": {
+        "en": "Weapons",
+        "es": "Armas",
+        "fr": "Armes",
+        "pt": "Armas"
+      }
+    },
+    {
+      "id": "weapons.pip-lead-lag",
+      "label": {
+        "en": "Lead/lag pips",
+        "es": "Pips de adelanto/retraso",
+        "fr": "Pips d'avance/retard",
+        "pt": "Pips de avanço/atraso"
+      },
+      "group": {
+        "en": "Weapons",
+        "es": "Armas",
+        "fr": "Armes",
+        "pt": "Armas"
+      }
+    },
+    {
+      "id": "weapons.pip-combined",
+      "label": {
+        "en": "Combined/single pips",
+        "es": "Pips combinados/individuales",
+        "fr": "Pips combinés/individuels",
+        "pt": "Pips combinados/individuais"
+      },
+      "group": {
+        "en": "Weapons",
+        "es": "Armas",
+        "fr": "Armes",
+        "pt": "Armas"
+      }
+    },
+    {
+      "id": "weapons.pip-fade",
+      "label": {
+        "en": "Fading pips on/off",
+        "es": "Pips que se desvanecen sí/no",
+        "fr": "Pips en fondu oui/non",
+        "pt": "Pips esmaecidos sim/não"
+      },
+      "group": {
+        "en": "Weapons",
+        "es": "Armas",
+        "fr": "Armes",
+        "pt": "Armas"
+      }
+    },
+    {
+      "id": "weapons.precision-lines",
+      "label": {
+        "en": "Precision lines on/off",
+        "es": "Líneas de precisión sí/no",
+        "fr": "Lignes de précision oui/non",
+        "pt": "Linhas de precisão sim/não"
+      },
+      "group": {
+        "en": "Weapons",
+        "es": "Armas",
+        "fr": "Armes",
+        "pt": "Armas"
+      }
+    },
+    {
+      "id": "mining.laser-type",
+      "label": {
+        "en": "Switch laser type",
+        "es": "Cambiar tipo de láser",
+        "fr": "Changer le type de laser",
+        "pt": "Alternar tipo de laser"
+      },
+      "group": {
+        "en": "Mining",
+        "es": "Minería",
+        "fr": "Minage",
+        "pt": "Mineração"
+      }
+    },
+    {
+      "id": "mining.module-1",
+      "label": {
+        "en": "Module 1",
+        "es": "Módulo 1",
+        "fr": "Module 1",
+        "pt": "Módulo 1"
+      },
+      "group": {
+        "en": "Mining",
+        "es": "Minería",
+        "fr": "Minage",
+        "pt": "Mineração"
+      }
+    },
+    {
+      "id": "mining.module-2",
+      "label": {
+        "en": "Module 2",
+        "es": "Módulo 2",
+        "fr": "Module 2",
+        "pt": "Módulo 2"
+      },
+      "group": {
+        "en": "Mining",
+        "es": "Minería",
+        "fr": "Minage",
+        "pt": "Mineração"
+      }
+    },
+    {
+      "id": "mining.module-3",
+      "label": {
+        "en": "Module 3",
+        "es": "Módulo 3",
+        "fr": "Module 3",
+        "pt": "Módulo 3"
+      },
+      "group": {
+        "en": "Mining",
+        "es": "Minería",
+        "fr": "Minage",
+        "pt": "Mineração"
+      }
+    },
+    {
+      "id": "mining.permanent-modifier",
+      "label": {
+        "en": "Permanent modifier",
+        "es": "Modificador permanente",
+        "fr": "Modificateur permanent",
+        "pt": "Modificador permanente"
+      },
+      "group": {
+        "en": "Mining",
+        "es": "Minería",
+        "fr": "Minage",
+        "pt": "Mineração"
+      }
+    },
+    {
+      "id": "mining.jettison",
+      "label": {
+        "en": "Jettison volatile cargo",
+        "es": "Soltar carga volátil",
+        "fr": "Larguer la cargaison volatile",
+        "pt": "Ejetar carga volátil"
+      },
+      "group": {
+        "en": "Mining",
+        "es": "Minería",
+        "fr": "Minage",
+        "pt": "Mineração"
+      }
+    },
+    {
+      "id": "salvage.gimbal-mode",
+      "label": {
+        "en": "Switch gimbal mode",
+        "es": "Cambiar modo de cardán",
+        "fr": "Changer le mode de cardan",
+        "pt": "Alternar modo do cardan"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.gimbal-reset",
+      "label": {
+        "en": "Reset gimbal",
+        "es": "Centrar cardán",
+        "fr": "Recentrer le cardan",
+        "pt": "Centralizar cardan"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.spacing-up",
+      "label": {
+        "en": "Wider beam spacing",
+        "es": "Más separación de haces",
+        "fr": "Écarter les faisceaux",
+        "pt": "Afastar feixes"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.spacing-down",
+      "label": {
+        "en": "Narrower beam spacing",
+        "es": "Menos separación de haces",
+        "fr": "Rapprocher les faisceaux",
+        "pt": "Aproximar feixes"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.spacing-axis",
+      "label": {
+        "en": "Switch beam axis",
+        "es": "Cambiar eje de haces",
+        "fr": "Changer l'axe des faisceaux",
+        "pt": "Alternar eixo dos feixes"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.focus-all",
+      "label": {
+        "en": "Focus all heads",
+        "es": "Enfocar todos los cabezales",
+        "fr": "Viser avec toutes les têtes",
+        "pt": "Focar todas as cabeças"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.focus-left",
+      "label": {
+        "en": "Focus left head",
+        "es": "Enfocar cabezal izquierdo",
+        "fr": "Viser avec la tête gauche",
+        "pt": "Focar cabeça esquerda"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.focus-right",
+      "label": {
+        "en": "Focus right head",
+        "es": "Enfocar cabezal derecho",
+        "fr": "Viser avec la tête droite",
+        "pt": "Focar cabeça direita"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.focus-fracture",
+      "label": {
+        "en": "Focus fracture head",
+        "es": "Enfocar cabezal de fractura",
+        "fr": "Viser avec la tête de fracture",
+        "pt": "Focar cabeça de fratura"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.focus-disintegrate",
+      "label": {
+        "en": "Focus disintegration head",
+        "es": "Enfocar cabezal de desintegración",
+        "fr": "Viser avec la tête de désintégration",
+        "pt": "Focar cabeça de desintegração"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.modifier-focused",
+      "label": {
+        "en": "Next modifier (focused)",
+        "es": "Siguiente modificador (enfocado)",
+        "fr": "Modificateur suivant (visé)",
+        "pt": "Próximo modificador (focado)"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.modifier-left",
+      "label": {
+        "en": "Next modifier (left)",
+        "es": "Siguiente modificador (izquierdo)",
+        "fr": "Modificateur suivant (gauche)",
+        "pt": "Próximo modificador (esquerdo)"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.modifier-right",
+      "label": {
+        "en": "Next modifier (right)",
+        "es": "Siguiente modificador (derecho)",
+        "fr": "Modificateur suivant (droit)",
+        "pt": "Próximo modificador (direito)"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "salvage.modifier-structural",
+      "label": {
+        "en": "Next modifier (structural)",
+        "es": "Siguiente modificador (estructural)",
+        "fr": "Modificateur suivant (structurel)",
+        "pt": "Próximo modificador (estrutural)"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "tractor.farther",
+      "label": {
+        "en": "Tractor beam farther",
+        "es": "Alejar rayo tractor",
+        "fr": "Éloigner le rayon tracteur",
+        "pt": "Afastar raio trator"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "tractor.closer",
+      "label": {
+        "en": "Tractor beam closer",
+        "es": "Acercar rayo tractor",
+        "fr": "Rapprocher le rayon tracteur",
+        "pt": "Aproximar raio trator"
+      },
+      "group": {
+        "en": "Salvage",
+        "es": "Rescate",
+        "fr": "Récupération",
+        "pt": "Salvamento"
+      }
+    },
+    {
+      "id": "player.mobiglas",
+      "label": {
+        "en": "mobiGlas",
+        "es": "mobiGlas",
+        "fr": "mobiGlas",
+        "pt": "mobiGlas"
+      },
+      "group": {
+        "en": "Player",
+        "es": "Jugador",
+        "fr": "Joueur",
+        "pt": "Jogador"
+      }
+    },
+    {
+      "id": "player.starmap",
+      "label": {
+        "en": "Star map",
+        "es": "Mapa estelar",
+        "fr": "Carte stellaire",
+        "pt": "Mapa estelar"
+      },
+      "group": {
+        "en": "Player",
+        "es": "Jugador",
+        "fr": "Joueur",
+        "pt": "Jogador"
+      }
+    },
+    {
+      "id": "player.helmet",
+      "label": {
+        "en": "Helmet on/off",
+        "es": "Ponerse/quitarse el casco",
+        "fr": "Mettre/retirer le casque",
+        "pt": "Colocar/tirar capacete"
+      },
+      "group": {
+        "en": "Player",
+        "es": "Jugador",
+        "fr": "Joueur",
+        "pt": "Jogador"
+      }
+    },
+    {
+      "id": "player.flashlight",
+      "label": {
+        "en": "Flashlight on/off",
+        "es": "Encender/apagar linterna",
+        "fr": "Allumer/éteindre la lampe",
+        "pt": "Ligar/desligar lanterna"
+      },
+      "group": {
+        "en": "Player",
+        "es": "Jugador",
+        "fr": "Joueur",
+        "pt": "Jogador"
+      }
+    },
+    {
+      "id": "player.visor-wipe",
+      "label": {
+        "en": "Wipe visor",
+        "es": "Limpiar visor",
+        "fr": "Essuyer la visière",
+        "pt": "Limpar viseira"
+      },
+      "group": {
+        "en": "Player",
+        "es": "Jugador",
+        "fr": "Joueur",
+        "pt": "Jogador"
+      }
+    }
+  ]
+}

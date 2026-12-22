@@ -1,0 +1,26 @@
+Star Citizen connector for LibreShard
+Copyright 2026 Gabriel Hernandez
+
+An unofficial, free community project. It is independent, and neither endorsed nor supported by
+Roberts Space Industries or Cloud Imperium Games. Star Citizen is a trademark of Cloud Imperium
+Rights LLC; it is named here only to say what this connector works with.
+
+Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt), except the following,
+which are RSI material or adaptations of it, under the Star Citizen Developer Terms
+(LICENSES/LicenseRef-StarCitizen-Developer-Terms.txt). Recipients take that licence directly from
+RSI:
+
+- proto/: the telemetry service's .proto files from the Star Citizen SDK (sc-5.0.4), unchanged.
+- connector/schema.mjs: generated from those files by tools/gen-schema.mjs. Changed: the same
+  messages, fields and enums written as a JavaScript table, without the comments.
+- test/fixtures/: telemetry frames recorded from the game, with everything personal removed
+  (tools/sanitize-recording.mjs).
+
+The Star Citizen SDK's notice, which comes with that material:
+
+  Star Citizen SDK
+  Copyright Cloud Imperium Games
+
+  This product includes software developed by Cloud Imperium Games.
+
+The LibreShard name and logo are not licensed under these terms.
