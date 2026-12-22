@@ -77,6 +77,9 @@ update from telemetry, but never to trigger a gameplay action.
 - No held actions yet: each action is one press.
 - The game refuses the same action again within 200 ms, while a menu or a cutscene is open, and
   when **Game Telemetry Actions** is off. The button shows the reason.
+- Some actions only work in some states, and there the game still answers OK. `mode.flight` only
+  works in NAV master mode: in SCM the seat stays in its mode (tried in 5.0). Entering NAV switches
+  to `quantum` mode, and back in SCM the seat goes to `combat`.
 - Ship data is only there while you control a vehicle, and some values only near a planet
   (`altitude`) or with a quantum fuel tank (`fuel.quantum`).
 - RSI may change the telemetry service in a game update. The connector says in its log which of its
