@@ -14,7 +14,7 @@
 
 import schema from './schema.mjs';
 import { decode, encode } from './wire.mjs';
-import { STATE, toState } from './state.mjs';
+import { STATE, createState } from './state.mjs';
 import { ACTIONS } from './actions.mjs';
 
 const SERVICE = 'sc.game.telemetry.v1.GameTelemetryService';
@@ -27,6 +27,8 @@ const settings = await Connector.settings();
 const passphrase = String(settings.passphrase || '').trim();
 const url = `grpc://127.0.0.1:${settings.port || 2942}`;
 const metadata = { authorization: `Bearer ${passphrase}` };
+// The groups the player chose to share (off unless turned on; a change restarts the connector)
+const share = { personal: settings.personal === true, perf: settings.perf === true };
 
 let stream = null; // the open TelemetryStream, or null
 let connected = false; // a frame has arrived on this stream
@@ -36,6 +38,7 @@ let failures = 0;
 let retryTimer = null;
 let stopped = false; // the passphrase was refused: nothing more until the settings change
 let available = null; // the game's action names (ListTriggerableActions), or null if unknown
+let toState = createState(share); // a new one per stream: the game sends some things once per client
 
 /* ---------- State ---------- */
 
@@ -138,6 +141,7 @@ function open() {
   if (failures === 0) Connector.setStatus('connecting', url.replace('grpc://', ''));
   lastSequence = -1;
   lastFrameAt = Date.now();
+  toState = createState(share);
   const s = Connector.grpc.stream(url, `${SERVICE}/TelemetryStream`, new Uint8Array(0), { metadata });
   stream = s;
   // Events of a stream we closed ourselves don't count

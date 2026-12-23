@@ -2,13 +2,13 @@
   "id": "star-citizen",
   "type": "connector",
   "name": "Star Citizen",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "LibreShard",
   "license": "Apache-2.0 AND LicenseRef-StarCitizen-Developer-Terms",
   "url": "https://github.com/libreshard/sc-connector",
   "description": "Unofficial: not endorsed or supported by RSI or Cloud Imperium Games. Shows your ship's state from Star Citizen's Game Telemetry on your shards and runs game actions when you press their buttons. Data stays on your PC and tablets. Help and privacy: libreshard@gmail.com",
   "main": "connector.mjs",
-  "minAppVersion": "0.8.1",
+  "minAppVersion": "0.8.2",
   "settings": [
     {
       "id": "passphrase",
@@ -32,6 +32,28 @@
       "default": 2942,
       "min": 1024,
       "max": 65535
+    },
+    {
+      "id": "personal",
+      "type": "toggle",
+      "label": {
+        "en": "Share account and location (name, aUEC, CrimeStat…)",
+        "es": "Compartir cuenta y ubicación (nombre, aUEC, CrimeStat…)",
+        "fr": "Partager compte et position (nom, aUEC, CrimeStat…)",
+        "pt": "Compartilhar conta e local (nome, aUEC, CrimeStat…)"
+      },
+      "default": false
+    },
+    {
+      "id": "perf",
+      "type": "toggle",
+      "label": {
+        "en": "Share performance stats (fps, ping, server…)",
+        "es": "Compartir rendimiento (fps, ping, servidor…)",
+        "fr": "Partager les performances (fps, ping, serveur…)",
+        "pt": "Compartilhar desempenho (fps, ping, servidor…)"
+      },
+      "default": false
     }
   ],
   "connect": [
@@ -56,6 +78,36 @@
         "es": "Menú de pausa abierto",
         "fr": "Menu pause ouvert",
         "pt": "Menu de pausa aberto"
+      }
+    },
+    {
+      "id": "game.mode",
+      "type": "string",
+      "label": {
+        "en": "Game mode (SC_Default, EA_Duel…)",
+        "es": "Modo de juego (SC_Default, EA_Duel…)",
+        "fr": "Mode de jeu (SC_Default, EA_Duel…)",
+        "pt": "Modo de jogo (SC_Default, EA_Duel…)"
+      }
+    },
+    {
+      "id": "event.last",
+      "type": "string",
+      "label": {
+        "en": "Last event (spawn, dead, enter-seat…)",
+        "es": "Último evento (spawn, dead, enter-seat…)",
+        "fr": "Dernier événement (spawn, dead, enter-seat…)",
+        "pt": "Último evento (spawn, dead, enter-seat…)"
+      }
+    },
+    {
+      "id": "event.count",
+      "type": "number",
+      "label": {
+        "en": "Events so far",
+        "es": "Eventos hasta ahora",
+        "fr": "Événements jusqu'ici",
+        "pt": "Eventos até agora"
       }
     },
     {
@@ -119,6 +171,266 @@
       }
     },
     {
+      "id": "player.oxygen",
+      "type": "number",
+      "label": {
+        "en": "Blood oxygen (%)",
+        "es": "Oxígeno en sangre (%)",
+        "fr": "Oxygène sanguin (%)",
+        "pt": "Oxigênio no sangue (%)"
+      }
+    },
+    {
+      "id": "player.hunger",
+      "type": "number",
+      "label": {
+        "en": "Food (%, goes down when hungry)",
+        "es": "Comida (%, baja con el hambre)",
+        "fr": "Nourriture (%, baisse avec la faim)",
+        "pt": "Comida (%, cai com a fome)"
+      }
+    },
+    {
+      "id": "player.thirst",
+      "type": "number",
+      "label": {
+        "en": "Water (%, goes down when thirsty)",
+        "es": "Agua (%, baja con la sed)",
+        "fr": "Eau (%, baisse avec la soif)",
+        "pt": "Água (%, cai com a sede)"
+      }
+    },
+    {
+      "id": "player.body-temp",
+      "type": "number",
+      "label": {
+        "en": "Body temperature (°C)",
+        "es": "Temperatura corporal (°C)",
+        "fr": "Température corporelle (°C)",
+        "pt": "Temperatura corporal (°C)"
+      }
+    },
+    {
+      "id": "player.heart-rate",
+      "type": "number",
+      "label": {
+        "en": "Heart rate (bpm)",
+        "es": "Pulso (lpm)",
+        "fr": "Fréquence cardiaque (bpm)",
+        "pt": "Frequência cardíaca (bpm)"
+      }
+    },
+    {
+      "id": "player.gravity",
+      "type": "number",
+      "label": {
+        "en": "Gravity (G)",
+        "es": "Gravedad (G)",
+        "fr": "Gravité (G)",
+        "pt": "Gravidade (G)"
+      }
+    },
+    {
+      "id": "player.pressure",
+      "type": "number",
+      "label": {
+        "en": "Pressure (atm)",
+        "es": "Presión (atm)",
+        "fr": "Pression (atm)",
+        "pt": "Pressão (atm)"
+      }
+    },
+    {
+      "id": "player.intoxication",
+      "type": "number",
+      "label": {
+        "en": "Intoxication (0 sober to 3 overdosed)",
+        "es": "Intoxicación (0 sobrio a 3 sobredosis)",
+        "fr": "Intoxication (0 sobre à 3 surdose)",
+        "pt": "Intoxicação (0 sóbrio a 3 overdose)"
+      }
+    },
+    {
+      "id": "env.temperature",
+      "type": "number",
+      "label": {
+        "en": "Outside temperature (°C)",
+        "es": "Temperatura exterior (°C)",
+        "fr": "Température extérieure (°C)",
+        "pt": "Temperatura externa (°C)"
+      }
+    },
+    {
+      "id": "env.radiation",
+      "type": "number",
+      "label": {
+        "en": "Radiation rate",
+        "es": "Radiación",
+        "fr": "Radiation",
+        "pt": "Radiação"
+      }
+    },
+    {
+      "id": "env.breathable",
+      "type": "boolean",
+      "label": {
+        "en": "Breathable air",
+        "es": "Aire respirable",
+        "fr": "Air respirable",
+        "pt": "Ar respirável"
+      }
+    },
+    {
+      "id": "contract.active",
+      "type": "boolean",
+      "label": {
+        "en": "Tracking a contract",
+        "es": "Siguiendo un contrato",
+        "fr": "Contrat suivi",
+        "pt": "Seguindo um contrato"
+      }
+    },
+    {
+      "id": "contract.id",
+      "type": "string",
+      "label": {
+        "en": "Contract id (the same each time it is accepted)",
+        "es": "Id del contrato (igual cada vez que se acepta)",
+        "fr": "Id du contrat (le même à chaque acceptation)",
+        "pt": "Id do contrato (o mesmo a cada aceite)"
+      }
+    },
+    {
+      "id": "contract.title",
+      "type": "string",
+      "label": {
+        "en": "Contract",
+        "es": "Contrato",
+        "fr": "Contrat",
+        "pt": "Contrato"
+      }
+    },
+    {
+      "id": "contract.giver",
+      "type": "string",
+      "label": {
+        "en": "Contract giver",
+        "es": "Quién da el contrato",
+        "fr": "Donneur du contrat",
+        "pt": "Quem dá o contrato"
+      }
+    },
+    {
+      "id": "contract.objective",
+      "type": "string",
+      "label": {
+        "en": "Current objective",
+        "es": "Objetivo actual",
+        "fr": "Objectif actuel",
+        "pt": "Objetivo atual"
+      }
+    },
+    {
+      "id": "contract.done",
+      "type": "number",
+      "label": {
+        "en": "Objectives done",
+        "es": "Objetivos hechos",
+        "fr": "Objectifs remplis",
+        "pt": "Objetivos feitos"
+      }
+    },
+    {
+      "id": "contract.total",
+      "type": "number",
+      "label": {
+        "en": "Objectives",
+        "es": "Objetivos",
+        "fr": "Objectifs",
+        "pt": "Objetivos"
+      }
+    },
+    {
+      "id": "contract.ends-at",
+      "type": "number",
+      "label": {
+        "en": "Contract ends at (ms since 1970, UTC)",
+        "es": "El contrato vence (ms desde 1970, UTC)",
+        "fr": "Fin du contrat (ms depuis 1970, UTC)",
+        "pt": "O contrato vence (ms desde 1970, UTC)"
+      }
+    },
+    {
+      "id": "player.name",
+      "type": "string",
+      "label": {
+        "en": "Player name",
+        "es": "Nombre del jugador",
+        "fr": "Nom du joueur",
+        "pt": "Nome do jogador"
+      }
+    },
+    {
+      "id": "player.uec",
+      "type": "number",
+      "label": {
+        "en": "aUEC balance",
+        "es": "Saldo de aUEC",
+        "fr": "Solde aUEC",
+        "pt": "Saldo de aUEC"
+      }
+    },
+    {
+      "id": "player.crimestat",
+      "type": "number",
+      "label": {
+        "en": "CrimeStat",
+        "es": "CrimeStat",
+        "fr": "CrimeStat",
+        "pt": "CrimeStat"
+      }
+    },
+    {
+      "id": "player.seat",
+      "type": "string",
+      "label": {
+        "en": "Seat",
+        "es": "Asiento",
+        "fr": "Siège",
+        "pt": "Assento"
+      }
+    },
+    {
+      "id": "location.path",
+      "type": "list",
+      "label": {
+        "en": "Location, outermost first",
+        "es": "Ubicación, de lo más amplio a lo más cercano",
+        "fr": "Position, du plus large au plus proche",
+        "pt": "Local, do mais amplo ao mais próximo"
+      }
+    },
+    {
+      "id": "location.place",
+      "type": "string",
+      "label": {
+        "en": "Location",
+        "es": "Ubicación",
+        "fr": "Position",
+        "pt": "Local"
+      }
+    },
+    {
+      "id": "location.jurisdiction",
+      "type": "string",
+      "label": {
+        "en": "Jurisdiction",
+        "es": "Jurisdicción",
+        "fr": "Juridiction",
+        "pt": "Jurisdição"
+      }
+    },
+    {
       "id": "ship.present",
       "type": "boolean",
       "label": {
@@ -136,6 +448,16 @@
         "es": "Modelo del vehículo",
         "fr": "Modèle du véhicule",
         "pt": "Modelo do veículo"
+      }
+    },
+    {
+      "id": "ship.class",
+      "type": "string",
+      "label": {
+        "en": "Vehicle class name (RSI_Aurora_MR…)",
+        "es": "Clase del vehículo (RSI_Aurora_MR…)",
+        "fr": "Classe du véhicule (RSI_Aurora_MR…)",
+        "pt": "Classe do veículo (RSI_Aurora_MR…)"
       }
     },
     {
@@ -409,6 +731,66 @@
       }
     },
     {
+      "id": "flight.spacebrake-boost",
+      "type": "boolean",
+      "label": {
+        "en": "Spacebrake engages boost",
+        "es": "El freno espacial activa el impulso",
+        "fr": "Le frein spatial active le boost",
+        "pt": "O freio espacial ativa o boost"
+      }
+    },
+    {
+      "id": "flight.gsafe-off-by-boost",
+      "type": "boolean",
+      "label": {
+        "en": "Boost turns G-Safe off",
+        "es": "El impulso desactiva G-Safe",
+        "fr": "Le boost coupe le G-Safe",
+        "pt": "O boost desliga o G-Safe"
+      }
+    },
+    {
+      "id": "flight.course-prediction",
+      "type": "boolean",
+      "label": {
+        "en": "Course prediction on the HUD",
+        "es": "Predicción de rumbo en el HUD",
+        "fr": "Prédiction de trajectoire au HUD",
+        "pt": "Previsão de rota no HUD"
+      }
+    },
+    {
+      "id": "hud.advanced-scm",
+      "type": "boolean",
+      "label": {
+        "en": "Advanced HUD in SCM",
+        "es": "HUD avanzado en SCM",
+        "fr": "HUD avancé en SCM",
+        "pt": "HUD avançado em SCM"
+      }
+    },
+    {
+      "id": "hud.advanced-nav",
+      "type": "boolean",
+      "label": {
+        "en": "Advanced HUD in NAV",
+        "es": "HUD avanzado en NAV",
+        "fr": "HUD avancé en NAV",
+        "pt": "HUD avançado em NAV"
+      }
+    },
+    {
+      "id": "hud.labels",
+      "type": "boolean",
+      "label": {
+        "en": "HUD labels",
+        "es": "Etiquetas del HUD",
+        "fr": "Étiquettes du HUD",
+        "pt": "Rótulos do HUD"
+      }
+    },
+    {
       "id": "flight.speed",
       "type": "number",
       "label": {
@@ -469,6 +851,26 @@
       }
     },
     {
+      "id": "flight.g-max",
+      "type": "number",
+      "label": {
+        "en": "Peak G-force",
+        "es": "Fuerza G máxima",
+        "fr": "Force G maximale",
+        "pt": "Força G máxima"
+      }
+    },
+    {
+      "id": "flight.atmosphere",
+      "type": "number",
+      "label": {
+        "en": "Air density (kg/m³)",
+        "es": "Densidad del aire (kg/m³)",
+        "fr": "Densité de l'air (kg/m³)",
+        "pt": "Densidade do ar (kg/m³)"
+      }
+    },
+    {
       "id": "flight.boost",
       "type": "number",
       "label": {
@@ -486,6 +888,26 @@
         "es": "Impulsando",
         "fr": "Boost actif",
         "pt": "Boost ativo"
+      }
+    },
+    {
+      "id": "flight.boost-output",
+      "type": "number",
+      "label": {
+        "en": "Boost output (%)",
+        "es": "Potencia de impulso (%)",
+        "fr": "Puissance du boost (%)",
+        "pt": "Potência do boost (%)"
+      }
+    },
+    {
+      "id": "flight.boost-critical",
+      "type": "boolean",
+      "label": {
+        "en": "Boost reserves critical",
+        "es": "Reserva de impulso crítica",
+        "fr": "Réserve de boost critique",
+        "pt": "Reserva de boost crítica"
       }
     },
     {
@@ -542,10 +964,20 @@
       "id": "power.shields",
       "type": "boolean",
       "label": {
-        "en": "Shields powered",
-        "es": "Escudos con energía",
-        "fr": "Boucliers alimentés",
-        "pt": "Escudos com energia"
+        "en": "Shield generators powered",
+        "es": "Generadores de escudo con energía",
+        "fr": "Générateurs de bouclier alimentés",
+        "pt": "Geradores de escudo com energia"
+      }
+    },
+    {
+      "id": "power.shield-emitters",
+      "type": "boolean",
+      "label": {
+        "en": "Shield emitters powered",
+        "es": "Emisores de escudo con energía",
+        "fr": "Émetteurs de bouclier alimentés",
+        "pt": "Emissores de escudo com energia"
       }
     },
     {
@@ -829,6 +1261,36 @@
       }
     },
     {
+      "id": "weapons.preset-index",
+      "type": "number",
+      "label": {
+        "en": "Weapon preset number (from 0)",
+        "es": "Número del grupo de armas (desde 0)",
+        "fr": "Numéro du groupe d'armes (dès 0)",
+        "pt": "Número do grupo de armas (desde 0)"
+      }
+    },
+    {
+      "id": "weapons.count",
+      "type": "number",
+      "label": {
+        "en": "Weapons",
+        "es": "Armas",
+        "fr": "Armes",
+        "pt": "Armas"
+      }
+    },
+    {
+      "id": "weapons.powered",
+      "type": "number",
+      "label": {
+        "en": "Weapons powered",
+        "es": "Armas con energía",
+        "fr": "Armes alimentées",
+        "pt": "Armas com energia"
+      }
+    },
+    {
       "id": "weapons.ready",
       "type": "number",
       "label": {
@@ -836,6 +1298,46 @@
         "es": "Armas listas",
         "fr": "Armes prêtes",
         "pt": "Armas prontas"
+      }
+    },
+    {
+      "id": "weapons.list",
+      "type": "list",
+      "label": {
+        "en": "Weapon names",
+        "es": "Nombres de las armas",
+        "fr": "Noms des armes",
+        "pt": "Nomes das armas"
+      }
+    },
+    {
+      "id": "weapons.powered-list",
+      "type": "list",
+      "label": {
+        "en": "Each weapon powered (true/false)",
+        "es": "Cada arma con energía (true/false)",
+        "fr": "Chaque arme alimentée (true/false)",
+        "pt": "Cada arma com energia (true/false)"
+      }
+    },
+    {
+      "id": "weapons.ready-list",
+      "type": "list",
+      "label": {
+        "en": "Each weapon ready (true/false)",
+        "es": "Cada arma lista (true/false)",
+        "fr": "Chaque arme prête (true/false)",
+        "pt": "Cada arma pronta (true/false)"
+      }
+    },
+    {
+      "id": "weapons.preset-list",
+      "type": "list",
+      "label": {
+        "en": "Each weapon in the preset (true/false)",
+        "es": "Cada arma en el grupo (true/false)",
+        "fr": "Chaque arme dans le groupe (true/false)",
+        "pt": "Cada arma no grupo (true/false)"
       }
     },
     {
@@ -856,6 +1358,66 @@
         "es": "Disparo escalonado",
         "fr": "Tir échelonné",
         "pt": "Disparo escalonado"
+      }
+    },
+    {
+      "id": "weapons.precision-lines",
+      "type": "boolean",
+      "label": {
+        "en": "Precision lines",
+        "es": "Líneas de precisión",
+        "fr": "Lignes de précision",
+        "pt": "Linhas de precisão"
+      }
+    },
+    {
+      "id": "weapons.pip-lag",
+      "type": "boolean",
+      "label": {
+        "en": "Lag pips",
+        "es": "Pips con retardo",
+        "fr": "Pips de latence",
+        "pt": "Pips com atraso"
+      }
+    },
+    {
+      "id": "weapons.pip-single",
+      "type": "boolean",
+      "label": {
+        "en": "Single pip",
+        "es": "Pip único",
+        "fr": "Pip unique",
+        "pt": "Pip único"
+      }
+    },
+    {
+      "id": "weapons.pip-fading",
+      "type": "boolean",
+      "label": {
+        "en": "Fading pips",
+        "es": "Pips que se desvanecen",
+        "fr": "Pips estompés",
+        "pt": "Pips que somem"
+      }
+    },
+    {
+      "id": "weapons.magnified-ui",
+      "type": "boolean",
+      "label": {
+        "en": "Magnified weapon UI",
+        "es": "Interfaz de armas ampliada",
+        "fr": "Interface d'armes agrandie",
+        "pt": "Interface de armas ampliada"
+      }
+    },
+    {
+      "id": "weapons.fallback-convergence",
+      "type": "boolean",
+      "label": {
+        "en": "Fallback convergence",
+        "es": "Convergencia por defecto",
+        "fr": "Convergence par défaut",
+        "pt": "Convergência padrão"
       }
     },
     {
@@ -886,6 +1448,176 @@
         "es": "Visión nocturna de torreta",
         "fr": "Vision nocturne de tourelle",
         "pt": "Visão noturna da torre"
+      }
+    },
+    {
+      "id": "perf.fps",
+      "type": "number",
+      "label": {
+        "en": "Frames per second",
+        "es": "Fotogramas por segundo",
+        "fr": "Images par seconde",
+        "pt": "Quadros por segundo"
+      }
+    },
+    {
+      "id": "perf.frame-ms",
+      "type": "number",
+      "label": {
+        "en": "Frame time (ms)",
+        "es": "Tiempo de fotograma (ms)",
+        "fr": "Temps d'image (ms)",
+        "pt": "Tempo de quadro (ms)"
+      }
+    },
+    {
+      "id": "perf.main-ms",
+      "type": "number",
+      "label": {
+        "en": "Main thread (ms)",
+        "es": "Hilo principal (ms)",
+        "fr": "Thread principal (ms)",
+        "pt": "Thread principal (ms)"
+      }
+    },
+    {
+      "id": "perf.render-ms",
+      "type": "number",
+      "label": {
+        "en": "Render thread (ms)",
+        "es": "Hilo de render (ms)",
+        "fr": "Thread de rendu (ms)",
+        "pt": "Thread de render (ms)"
+      }
+    },
+    {
+      "id": "perf.gpu-ms",
+      "type": "number",
+      "label": {
+        "en": "GPU (ms)",
+        "es": "GPU (ms)",
+        "fr": "GPU (ms)",
+        "pt": "GPU (ms)"
+      }
+    },
+    {
+      "id": "perf.vram-used",
+      "type": "number",
+      "label": {
+        "en": "Video memory used (MiB)",
+        "es": "Memoria de vídeo usada (MiB)",
+        "fr": "Mémoire vidéo utilisée (Mio)",
+        "pt": "Memória de vídeo usada (MiB)"
+      }
+    },
+    {
+      "id": "perf.vram-total",
+      "type": "number",
+      "label": {
+        "en": "Video memory budget (MiB)",
+        "es": "Memoria de vídeo disponible (MiB)",
+        "fr": "Mémoire vidéo disponible (Mio)",
+        "pt": "Memória de vídeo disponível (MiB)"
+      }
+    },
+    {
+      "id": "perf.ping",
+      "type": "number",
+      "label": {
+        "en": "Ping (ms)",
+        "es": "Ping (ms)",
+        "fr": "Ping (ms)",
+        "pt": "Ping (ms)"
+      }
+    },
+    {
+      "id": "perf.packet-loss",
+      "type": "number",
+      "label": {
+        "en": "Packet loss (%)",
+        "es": "Pérdida de paquetes (%)",
+        "fr": "Perte de paquets (%)",
+        "pt": "Perda de pacotes (%)"
+      }
+    },
+    {
+      "id": "perf.net-in",
+      "type": "number",
+      "label": {
+        "en": "Download (kbit/s)",
+        "es": "Bajada (kbit/s)",
+        "fr": "Réception (kbit/s)",
+        "pt": "Download (kbit/s)"
+      }
+    },
+    {
+      "id": "perf.net-out",
+      "type": "number",
+      "label": {
+        "en": "Upload (kbit/s)",
+        "es": "Subida (kbit/s)",
+        "fr": "Envoi (kbit/s)",
+        "pt": "Upload (kbit/s)"
+      }
+    },
+    {
+      "id": "perf.server-fps",
+      "type": "number",
+      "label": {
+        "en": "Server frames per second",
+        "es": "Fotogramas por segundo del servidor",
+        "fr": "Images par seconde du serveur",
+        "pt": "Quadros por segundo do servidor"
+      }
+    },
+    {
+      "id": "perf.server-frame-min",
+      "type": "number",
+      "label": {
+        "en": "Shortest server frame (ms)",
+        "es": "Fotograma más corto del servidor (ms)",
+        "fr": "Image serveur la plus courte (ms)",
+        "pt": "Quadro mais curto do servidor (ms)"
+      }
+    },
+    {
+      "id": "perf.server-frame-max",
+      "type": "number",
+      "label": {
+        "en": "Longest server frame (ms)",
+        "es": "Fotograma más largo del servidor (ms)",
+        "fr": "Image serveur la plus longue (ms)",
+        "pt": "Quadro mais longo do servidor (ms)"
+      }
+    },
+    {
+      "id": "perf.server-hitches",
+      "type": "number",
+      "label": {
+        "en": "Server hitches",
+        "es": "Tirones del servidor",
+        "fr": "À-coups du serveur",
+        "pt": "Travadas do servidor"
+      }
+    },
+    {
+      "id": "perf.shard",
+      "type": "string",
+      "label": {
+        "en": "Shard",
+        "es": "Shard",
+        "fr": "Shard",
+        "pt": "Shard"
+      }
+    },
+    {
+      "id": "perf.universe-time",
+      "type": "number",
+      "label": {
+        "en": "Universe clock (ms since 1970)",
+        "es": "Reloj del universo (ms desde 1970)",
+        "fr": "Horloge de l'univers (ms depuis 1970)",
+        "pt": "Relógio do universo (ms desde 1970)"
       }
     }
   ],
