@@ -6,7 +6,7 @@ All notable changes to the Star Citizen connector. The format follows
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-12-22
+## [1.1.0] - 2026-12-23
 
 Everything the game's telemetry sends, so anyone can build their own shard on it. Needs LibreShard
 0.8.2, which takes up to 250 state keys.
