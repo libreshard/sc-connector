@@ -4,8 +4,9 @@
 // Turns a recording of TelemetryStream frames (one JSON frame per line, as @grpc/proto-loader gives
 // them, with a "t" in ms) into a test fixture: proto field names, a few frames (each one where
 // something besides the instruments changed, plus one every --every frames), times made relative,
-// and nothing personal. Removed: the player's name, money, location, seat, contract and crime stat,
-// the quantum destination, the debug statistics, the weapons' entity ids and the real date.
+// and nothing personal. Removed: the player's name, money, location, seat and crime stat, the
+// quantum destination, the shard, the graphics card's memory, the weapons' entity ids and the real
+// date. A tracked contract keeps its numbers but not its texts.
 //
 //   node tools/sanitize-recording.mjs <recording.ndjson> <fixture.ndjson> [--every 100]
 
@@ -43,10 +44,23 @@ function sanitize(frame, start) {
   const f = protoNames(frame);
   const st = f.actor && f.actor.state;
   if (st) {
-    for (const k of ['player_name', 'uec_balance', 'seat_name', 'tracked_contract', 'crime_stat']) delete st[k];
+    for (const k of ['player_name', 'uec_balance', 'seat_name', 'crime_stat']) delete st[k];
     if (st.location) st.location = st.location.armistice_zone ? { armistice_zone: true } : {};
+    const c = st.tracked_contract && st.tracked_contract.details;
+    if (c) {
+      for (const [k, v] of [['contract_id', 'contract'], ['title', 'Contract'], ['giver_name', 'Giver']]) if (c[k]) c[k] = v;
+      if (c.current_objective) c.current_objective = { text: 'Objective' };
+      if (c.ends_at_unix_ms) c.ends_at_unix_ms = EPOCH + (Number(c.ends_at_unix_ms) - start);
+    }
   }
-  if (f.game) delete f.game.debug;
+  const d = f.game && f.game.debug;
+  if (d) {
+    if (d.shard_id) d.shard_id = 'shard';
+    if (d.shard_name) d.shard_name = 'Shard';
+    // The video memory says which graphics card the PC has
+    if (d.vram) d.vram = { used_mb: 4000, budget_mb: 8000 };
+    if (d.universe_time_unix_ms) d.universe_time_unix_ms = EPOCH + (Number(d.universe_time_unix_ms) - start);
+  }
   const q = f.vehicle && f.vehicle.state && f.vehicle.state.quantum_travel;
   if (q && q.destination) q.destination = { id: 'destination', display_name: 'Destination' };
   // A weapon's name ends in its entity id, unique to the player's item
@@ -55,7 +69,7 @@ function sanitize(frame, start) {
   return f;
 }
 
-const INSTRUMENTS = /^(flight\.(speed|altitude|radar-altitude|vertical-speed|heading|g|boost)|fuel\.|player\.health|ship\.health|shields\.|quantum\.(spool|calibration|eta|distance))/;
+const INSTRUMENTS = /^(flight\.(speed|altitude|radar-altitude|vertical-speed|heading|g|g-max|atmosphere|boost|boost-output)$|fuel\.|player\.(health|oxygen|hunger|thirst|body-temp|heart-rate|gravity|pressure)$|env\.(temperature|radiation)$|ship\.health|shields\.|quantum\.(spool|calibration|eta|distance))/;
 const lines = fs.readFileSync(input, 'utf8').split('\n').filter((l) => l.trim());
 const first = JSON.parse(lines[0]);
 const start = (first.header && Number(first.header.gameTimeUnixMs)) || 0;

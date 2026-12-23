@@ -26,7 +26,7 @@ test('within LibreShard\'s limits', () => {
   assert.match(m.license, /^(?=.*[A-Za-z0-9])[A-Za-z0-9.+\-() ]{1,64}$/);
   assert.match(m.main, /^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.m?js$/i);
   assert.ok(fs.existsSync(new URL(`../connector/${m.main}`, import.meta.url)));
-  assert.ok(m.actions.length <= 100 && m.state.length <= 100);
+  assert.ok(m.actions.length <= 100 && m.state.length <= 250); // 250 state values since LibreShard 0.8.2
   for (const list of [m.actions, m.state]) {
     const ids = list.map((x) => x.id);
     assert.equal(new Set(ids).size, ids.length, 'repeated ids');

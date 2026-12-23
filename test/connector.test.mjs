@@ -64,6 +64,17 @@ test('connects, publishes the game\'s state and runs actions', async (t) => {
   assert.equal(c.calls.filter((x) => x === 'TriggerGameAction').length, 2);
 });
 
+test('the performance statistics only with their setting on', async (t) => {
+  const game = await startFakeGame({ port: 0, passphrase: PASS });
+  const off = startConnector({ passphrase: PASS, port: game.port });
+  const on = startConnector({ passphrase: PASS, port: game.port, perf: true });
+  t.after(async () => { await off.stop(); await on.stop(); await game.close(); });
+  await on.until(() => typeof on.state['perf.fps'] === 'number', 5000, 'perf.fps');
+  await off.until(() => off.state['game.mode'] === 'SC_Default', 5000, 'the game mode');
+  assert.ok(!Object.keys(off.state).some((k) => k.startsWith('perf.') && off.state[k] !== null));
+  assert.equal(on.state['player.name'] ?? null, null); // the other group is still off
+});
+
 test('an action this game version doesn\'t have is refused without asking the game', async (t) => {
   const game = await startFakeGame({ port: 0, passphrase: PASS, actions: ACTIONS.map((a) => a.game).filter((g) => g !== 'v_vtol_toggle') });
   const c = startConnector({ passphrase: PASS, port: game.port });
